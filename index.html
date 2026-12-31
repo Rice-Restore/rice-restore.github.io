@@ -23,7 +23,7 @@ p{margin:0;max-width:66ch}a{color:var(--ink);text-decoration-color:var(--blue);t
 .band{padding:clamp(44px,6vw,84px) max(5vw,20px)}.in{max-width:1180px;margin:auto}.stack>*+*{margin-top:18px}
 .tint{background:var(--tint)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--brown);color:#fff!important;font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.give{text-align:center}.give p{max-width:34em;margin:20px auto 0;font-size:19px}.give>div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:34px 0 20px}.give .btn{justify-content:center;min-width:290px;min-height:54px}.give small{font-size:15px;color:var(--soft)}
+.give{text-align:center}.give p{max-width:34em;margin:20px auto 0;font-size:19px}.give>div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:34px 0 20px}.give .btn{justify-content:center;min-width:290px;min-height:54px}.give .heal{display:block;width:min(230px,60vw);height:auto;margin:clamp(40px,5vw,60px) auto 0}.give small{font-size:15px;color:var(--soft)}
 #banner{background:#22356f;color:#fff;padding:8px 20px;text-align:center;font-size:15px;font-weight:600;line-height:1.4}
 .btn:hover{text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:3px solid #487bde;outline-offset:3px}
@@ -258,7 +258,7 @@ iframe{display:block;width:100%;height:600px;border:1.5px solid var(--line);bord
 <section class="band" id="books"><div class="in"><h2>Books</h2><p style="margin-top:12px">Recovery books can bring up hard feelings. Go at your own pace, and if you have a care team, ask whether a book is a good fit right now.</p><ul class="shelf" id="shelf"></ul></div></section></div>
 
 <!-- DONATE -->
-<div data-view="donate" tabindex="-1"><section class="band" style="min-height:62vh"><div class="in give"><h1>Help someone get care</h1><p>Project HEAL is a national nonprofit that helps people get eating disorder treatment when cost, insurance or bias stands in the way.</p><p id="ref" hidden></p><div><a class="btn" id="give" href="https://www.theprojectheal.org/donate">Donate directly to Project HEAL</a><a class="btn" id="giveours" href="https://project-heal.givecloud.co/fundraisers/rice-restore">Donate to Restore’s fundraiser</a></div><small>Both support Project HEAL. Restore doesn’t collect donations.</small></div></section></div>
+<div data-view="donate" tabindex="-1"><section class="band" style="min-height:62vh"><div class="in give"><h1>Help someone get care</h1><p>Project HEAL is a national nonprofit that helps people get eating disorder treatment when cost, insurance or bias stands in the way.</p><p id="ref" hidden></p><div><a class="btn" id="give" href="https://www.theprojectheal.org/donate">Donate directly to Project HEAL</a><a class="btn" id="giveours" href="https://project-heal.givecloud.co/fundraisers/rice-restore">Donate to Restore’s fundraiser</a></div><small>Both support Project HEAL. Restore doesn’t collect donations.</small><img class="heal" src="project-heal.png" alt="Project HEAL logo" width="400" height="126"></div></section></div>
 </main>
 
 <style>
