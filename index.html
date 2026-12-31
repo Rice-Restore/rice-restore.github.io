@@ -32,7 +32,24 @@ p{margin:0;max-width:66ch}a{color:var(--ink);text-decoration-color:var(--blue);t
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 footer .me{display:flex;flex-direction:column;align-self:stretch}footer .fb{margin-top:auto;padding-top:18px}
-</style></head><body>
+</style><!-- COMING SOON (1 of 2): delete from here to "END COMING SOON" when you launch -->
+<style>
+main>div:not([data-view=donate])>section:not(:first-of-type,#newsletter),section>.askband,.veil>.fog{filter:blur(16px)}
+.veil{position:relative;overflow:clip;isolation:isolate}
+.veil .askband{padding-top:40px}.veil .ask{top:0;margin-bottom:0}
+.veil>.fog>section,.veil .askband{filter:none!important}
+main>div>.veil.top{height:max(600px,72vh)}main .soon{top:clamp(40px,8vh,80px)}
+[data-view=find-care] .soon small{display:none}[data-view=find-care] .soon .go{margin-bottom:0}
+.veil>.fog{user-select:none;pointer-events:none}
+.veil.top::after{content:"";position:absolute;inset:0;background:#fffdf64d}
+.soon{position:absolute;z-index:1;top:clamp(48px,14vh,150px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 40px));padding:clamp(28px,4vw,44px);background:#fff;border-radius:18px;box-shadow:0 10px 34px #32273b33;text-align:center}
+.soon h2{margin-bottom:14px}.soon p{margin:0 auto}
+.soon .go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
+.soon .alt{background:#fff;color:var(--ink)!important;border:2px solid var(--blue)}
+.soon small{display:block;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+</style>
+<!-- END COMING SOON (1 of 2) -->
+</head><body>
 
 <style>
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:10px}
@@ -275,5 +292,39 @@ footer nav{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(
 <div><h2>In crisis?</h2>Call or text 988<br>Rice counseling 24-hour support: <span style="white-space:nowrap">713-348-3311</span></div></div></footer>
 
 <script src="content.js?v=0baa479c"></script><script src="site.js?v=0baa479c"></script>
+<!-- COMING SOON (2 of 2): delete from here to "END COMING SOON" when you launch -->
+<script>
+{
+/* Blurs every page except Donate. The newsletter, top bar, footer and the top section of each page stay clear. */
+const card = `<div class="soon"><h2>Work in progress… coming soon!</h2><p>We’re still putting this page together. Join our newsletter to hear when it’s ready.</p><div class="go"><a class="btn" href="#newsletter">Get the newsletter</a><a class="btn alt" href="#donate">Donate</a></div><small>Need help right now? Call or text <a href="tel:988">988</a>, or call Rice counseling at <a href="tel:7133483311" style="white-space:nowrap">713-348-3311</a>, 24/7.</small></div>`;
+document.querySelectorAll('main > [data-view]:not([data-view=donate])').forEach(page => {
+  let fog = null, first = true;
+  [...page.children].forEach(el => {
+    if (el.id === 'newsletter') { fog = null; return; }
+    if (el.tagName !== 'SECTION') return;
+    if (el === page.querySelector('section')) return;
+    if (!fog) {
+      const veil = document.createElement('div');
+      veil.className = first ? 'veil top' : 'veil';
+      fog = document.createElement('div'); fog.className = 'fog'; fog.inert = true;
+      el.before(veil); veil.append(fog);
+      if (first) {
+        veil.insertAdjacentHTML('beforeend', card);
+        const ask = page.querySelector('.askband'); /* "What brings you here?" links to blurred pages, so it is blurred too */
+        if (ask) { const s = document.createElement('section'); s.append(ask); fog.append(s); }
+      }
+      first = false;
+    }
+    fog.append(el);
+  });
+});
+/* Links to a blurred section go to the coming soon message on that page */
+const toCard = () => document.getElementById(location.hash.slice(1))?.closest('.fog')?.parentElement.scrollIntoView();
+addEventListener('hashchange', toCard); toCard();
+/* Choosing the same link again still goes to the message */
+addEventListener('click', e => { if (e.target.closest?.('a[href="' + location.hash + '"]')) setTimeout(toCard); });
+}
+</script>
+<!-- END COMING SOON (2 of 2) -->
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
