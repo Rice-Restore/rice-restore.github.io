@@ -16,7 +16,7 @@ const SITE = {
   ],
   /* INSTAGRAM. Example: handle: '@restorerice', url: 'https://www.instagram.com/restorerice/' */
   instagram: { handle: '', url: '' },
-
+ 
   /* "RESTORE SO FAR" UPDATE on the landing page. Change this as things progress. */
   update: 'We’re working with our core team of clinicians, students and partner organizations to bring Restore to life.',
 
@@ -41,7 +41,7 @@ const SITE = {
 
   /* GOOGLE API KEY: lets the site read your public calendar, and nothing else.
      In Google Cloud, restrict it to your website address and to the Google Calendar API. */
-  googleApiKey: '',
+  googleApiKey: 'AIzaSyCM4jEve7Ktd3LfI0glvfMoMekkQyfSuHg',
 
   /* NEWSLETTER. The address your form service gives you, and the name of its email field.
      Mailchimp: the form's action URL, field 'EMAIL'.
