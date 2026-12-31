@@ -25,14 +25,35 @@ $('nav').addEventListener('keydown', e => { if (e.key === 'Escape') document.act
 
 /* "What brings you here?" */
 const intro = $('answer').innerHTML;
-$('path').insertAdjacentHTML('beforeend', SITE.paths.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join(''));
-$('path').onchange = () => {
-  const p = SITE.paths.find(x => x.id === $('path').value);
+const box = $('path'), menu = $('pathlist');
+let atOpt = 0;
+menu.innerHTML = SITE.paths.map((p, i) => `<li role="option" id="opt${i}" aria-selected="false">${esc(p.label)}</li>`).join('');
+const opts = [...menu.children];
+const mark = i => { atOpt = (i + opts.length) % opts.length; opts.forEach((o, n) => o.classList.toggle('at', n === atOpt)); box.setAttribute('aria-activedescendant', opts[atOpt].id); opts[atOpt].scrollIntoView({ block: 'nearest' }); };
+const openMenu = on => { menu.hidden = !on; box.setAttribute('aria-expanded', on); if (on) { mark(Math.max(0, opts.findIndex(o => o.getAttribute('aria-selected') === 'true'))); menu.scrollIntoView({ block: 'nearest' }); } else box.removeAttribute('aria-activedescendant'); };
+const choose = i => {
+  const p = SITE.paths[i];
+  opts.forEach((o, n) => o.setAttribute('aria-selected', n === i));
+  $('pathval').textContent = p ? p.label : 'Choose what fits best';
   $('answer').innerHTML = p ? `<p>${esc(p.text)}</p><div class="l">${p.links.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>` : intro;
+  openMenu(false);
 };
+box.onclick = () => openMenu(menu.hidden);
+menu.onclick = e => { const i = opts.indexOf(e.target.closest('li')); if (i >= 0) { choose(i); box.focus(); } };
+menu.onmousemove = e => { const i = opts.indexOf(e.target.closest('li')); if (i >= 0 && i !== atOpt) mark(i); };
+box.onkeydown = e => {
+  const open = !menu.hidden, k = e.key;
+  if (k === 'Escape' || k === 'Tab') { openMenu(false); return; }
+  if (!open && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(k)) { e.preventDefault(); openMenu(true); return; }
+  if (!open) return;
+  const go = { ArrowDown: atOpt + 1, ArrowUp: atOpt - 1, Home: 0, End: opts.length - 1 }[k];
+  if (go !== undefined) { e.preventDefault(); mark(go); }
+  if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(atOpt); }
+};
+document.addEventListener('click', e => { if (!e.target.closest('.pick')) openMenu(false); });
 
 /* Back to "Choose what fits best" whenever someone leaves or returns to the landing page */
-const resetPath = () => { $('path').value = ''; $('answer').innerHTML = intro; };
+const resetPath = () => choose(-1);
 addEventListener('hashchange', () => { if (views[0].hidden) resetPath(); });
 addEventListener('pageshow', resetPath);
 document.querySelector('.logo').addEventListener('click', resetPath);
@@ -40,7 +61,7 @@ document.querySelector('.logo').addEventListener('click', resetPath);
 /* Update, then a tile for each stat that has a number */
 $('update').textContent = SITE.update;
 $('core').innerHTML = [['Students', SITE.founders, '#team', 'Meet the team'], ['Clinicians and professionals', SITE.partners, '#our-partners', 'Meet our partners'], ['Partner organizations', SITE.organizations, '#organizations', 'See our partner organizations']]
-  .map(([t, list, to, go]) => `<div><h3>${t}</h3><ul>${list.map(x => `<li>${esc(x.name)}</li>`).join('')}</ul><a href="${to}">${go}</a></div>`).join('');
+  .map(([t, list, to, go]) => `<div><h3>${t}</h3><ul>${list.filter(x => !x.open).map(x => `<li>${esc(x.name)}</li>`).join('')}</ul><a href="${to}">${go}</a></div>`).join('');
 const counted = SITE.stats.filter(s => s.value != null);
 $('stats').innerHTML = counted.map(s => `<div class="tile"><b>${esc(s.value)}</b><strong>${esc(s.label)}</strong><span>${esc(s.note)}</span></div>`).join('');
 $('stats').hidden = !counted.length;
@@ -49,23 +70,12 @@ $('stats').hidden = !counted.length;
 const pad = n => String(n).padStart(2, '0'), key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = key(new Date()), upcoming = list => list.filter(e => (e.endDate || e.date) >= today).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
-let allEvents = SITE.events, coming = upcoming(allEvents);
+const live = !!(SITE.googleCalendarId && SITE.googleApiKey);
+let allEvents = live ? [] : SITE.events, coming = upcoming(allEvents);
 const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + pad(m) : ''} ${h < 12 ? 'am' : 'pm'}`; };
-const endOf = e => { if (e.end) return e.end; const [h, m] = e.start.split(':').map(Number); return h > 22 ? '23:59' : `${pad(h + 1)}:${pad(m)}`; };
-const span = e => {
-  const flat = d => d.replace(/-/g, ''), last = e.endDate || e.date;
-  if (!e.start) { const n = day(last); n.setDate(n.getDate() + 1); return [flat(e.date), flat(key(n))]; }
-  return [[e.date, e.start], [last, endOf(e)]].map(([d, t]) => `${flat(d)}T${t.replace(':', '')}00`);
-};
-const google = e => 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates: span(e).join('/'), ctz: 'America/Chicago', details: e.note, location: e.place });
-const ics = e => {
-  const [a, b] = span(e), k = e.start ? ';TZID=America/Chicago' : ';VALUE=DATE', t = s => String(s || '').replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
-  const tz = ['BEGIN:VTIMEZONE', 'TZID:America/Chicago', 'BEGIN:DAYLIGHT', 'DTSTART:20070311T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'TZOFFSETFROM:-0600', 'TZOFFSETTO:-0500', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'DTSTART:20071104T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0600', 'END:STANDARD', 'END:VTIMEZONE'];
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Restore//Events//EN', ...tz, 'BEGIN:VEVENT', `UID:${a}-${e.title.replace(/\W+/g, '')}@restore`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART${k}:${a}`, `DTEND${k}:${b}`, `SUMMARY:${t(e.title)}`, `LOCATION:${t(e.place)}`, `DESCRIPTION:${t(e.note)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
-};
 const eventRow = (e, i) => {
   const d = day(e.date), f = o => d.toLocaleDateString('en-US', o);
-  return `<div class="ev"><div class="day">${f({ month: 'short' })}<b>${d.getDate()}</b>${f({ weekday: 'short' })}</div><div><h3>${esc(e.title)}</h3><p>${[e.start && clock(e.start) + (e.end ? ' to ' + clock(e.end) : ''), e.place].filter(Boolean).map(esc).join(', ')}</p><p>${esc(e.note)}</p><div class="add"><a href="${esc(google(e))}" target="_blank" rel="noopener">Add to Google Calendar</a><button data-i="${i}">Add to Apple or Outlook</button></div></div></div>`;
+  return `<div class="ev"><div class="day">${f({ month: 'short' })}<b>${d.getDate()}</b>${f({ weekday: 'short' })}</div><div><h3>${esc(e.title)}</h3><p>${[e.start ? clock(e.start) + (e.end ? ' to ' + clock(e.end) : '') : 'All day', e.place].filter(Boolean).map(esc).join(', ')}</p></div></div>`;
 };
 const none = '<h3>New dates are on the way</h3><p>Join the newsletter to hear when the next event is set.</p>';
 const showEvents = () => {
@@ -73,22 +83,13 @@ const showEvents = () => {
   $('nextup').innerHTML = coming.length ? eventRow(coming[0], 0) : none;
 };
 showEvents();
-$('events').onclick = $('nextup').onclick = async ev => {
-  const b = ev.target.closest('[data-i]'); if (!b) return;
-  const blob = new Blob([ics(coming[b.dataset.i])], { type: 'text/calendar' });
-  try {
-    const dl = self.claude && await claude.use('downloads');
-    if (dl) { await dl.save({ filename: 'restore-event.ics', data: blob }); return; }
-    if (onClaude) throw 0;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'restore-event.ics'; a.click();
-  } catch { b.textContent = 'Download unavailable here'; }
-};
+if (live) $('events').innerHTML = $('nextup').innerHTML = '<p>Loading events…</p>';
 let at = day(coming[0]?.date || today); at.setDate(1);
 function month() {
   $('month').textContent = at.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   const n = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate();
   $('days').innerHTML = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d => `<small>${d}</small>`).join('') + '<i></i>'.repeat(at.getDay()) +
-    Array.from({ length: n }, (_, i) => { const k = key(new Date(at.getFullYear(), at.getMonth(), i + 1)), e = allEvents.find(x => x.date === k); return `<span class="${e ? 'on' : ''} ${k === today ? 'today' : ''}"${e ? ` title="${esc(e.title)}"` : ''}>${i + 1}</span>`; }).join('');
+    Array.from({ length: n }, (_, i) => { const k = key(new Date(at.getFullYear(), at.getMonth(), i + 1)), e = allEvents.filter(x => x.date <= k && (x.endDate || x.date) >= k).map(x => x.title).join(', '); return `<span class="${e ? 'on' : ''} ${k === today ? 'today' : ''}"${e ? ` title="${esc(e)}"` : ''}>${i + 1}</span>`; }).join('');
 }
 $('prev').onclick = () => { at.setMonth(at.getMonth() - 1); month(); };
 $('next').onclick = () => { at.setMonth(at.getMonth() + 1); month(); };
@@ -96,23 +97,22 @@ month();
 if (SITE.googleCalendarId) {
   const id = encodeURIComponent(SITE.googleCalendarId);
   $('subscribe').innerHTML = `<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=${id}">Follow our Google Calendar</a>`;
-  /* On the live site, Google's calendar takes the place of the built-in month view */
+  /* On the live site, the Google calendar shows below, where people can open an event to read its description */
   if (!onClaude) {
     const view = innerWidth < 700 ? 'AGENDA' : 'MONTH';
     $('gcal').innerHTML = `<h3>Full calendar</h3><iframe title="Restore Google Calendar" loading="lazy" src="https://calendar.google.com/calendar/embed?src=${id}&ctz=America%2FChicago&mode=${view}&showTitle=0&showPrint=0&showCalendars=0&showTz=0&color=%23487bde"></iframe>`;
-    document.querySelector('.cal').parentElement.classList.add('hasg');
   }
 }
 
-/* Pull upcoming events from Google Calendar. If that fails, the events in content.js stay in place. */
+/* Pull upcoming events from Google Calendar. If that fails, point people to the calendar itself. */
 async function syncGoogle() {
-  const now = new Date(), url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(SITE.googleCalendarId)}/events?` +
-    new URLSearchParams({ key: SITE.googleApiKey, timeMin: now.toISOString(), singleEvents: true, orderBy: 'startTime', maxResults: 50, timeZone: 'America/Chicago' });
+  const from = new Date(); from.setMonth(from.getMonth() - 3);
+  const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(SITE.googleCalendarId)}/events?` +
+    new URLSearchParams({ key: SITE.googleApiKey, timeMin: from.toISOString(), singleEvents: true, orderBy: 'startTime', maxResults: 250, timeZone: 'America/Chicago' });
   const res = await fetch(url); if (!res.ok) throw new Error('Google Calendar answered ' + res.status);
   const houston = iso => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(iso)).map(x => [x.type, x.value])); return [`${p.year}-${p.month}-${p.day}`, `${p.hour}:${p.minute}`]; };
-  const plain = h => new DOMParser().parseFromString(String(h || '').replace(/<(br|\/p|\/li)[^>]*>/gi, ' '), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
   allEvents = (await res.json()).items.filter(e => e.summary && e.status !== 'cancelled').map(e => {
-    const base = { title: e.summary, place: e.location || '', note: plain(e.description) };
+    const base = { title: e.summary, place: e.location || '' };
     if (e.start.date) { const last = day(e.end.date); last.setDate(last.getDate() - 1); return { ...base, date: e.start.date, endDate: key(last), start: '', end: '' }; }
     const [date, start] = houston(e.start.dateTime), [endDate, end] = houston(e.end.dateTime);
     return { ...base, date, start, endDate, end };
@@ -120,7 +120,10 @@ async function syncGoogle() {
   coming = upcoming(allEvents); showEvents();
   at = day(coming[0]?.date || today); at.setDate(1); month();
 }
-if (SITE.googleCalendarId && SITE.googleApiKey) syncGoogle().catch(e => console.warn(e.message));
+if (live) syncGoogle().catch(e => {
+  console.warn(e.message);
+  $('events').innerHTML = $('nextup').innerHTML = '<p>We couldn’t load the event list. <a href="#schedule">See the full calendar</a> for dates and times.</p>';
+});
 
 /* Newsletter */
 const form = $('newsform');

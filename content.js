@@ -16,7 +16,7 @@ const SITE = {
   ],
   /* INSTAGRAM. Example: handle: '@restorerice', url: 'https://www.instagram.com/restorerice/' */
   instagram: { handle: '', url: '' },
- 
+
   /* "RESTORE SO FAR" UPDATE on the landing page. Change this as things progress. */
   update: 'We’re working with our core team of clinicians, students and partner organizations to bring Restore to life.',
 
@@ -29,10 +29,10 @@ const SITE = {
   ],
 
   /* BACKUP EVENTS. Once googleApiKey below is filled in, events come from Google Calendar
-     and this list is used only if Google can't be reached. Times are Houston time, 24-hour.
+     and this list is not used. Times are Houston time, 24-hour.
      Leave start and end as '' if the time isn't set. */
   events: [
-    { title: 'Join us: Restore', date: '2027-01-11', start: '', end: '', place: '', note: 'Time and place to be announced.' }
+    { title: 'Core Members Meeting', date: '2027-01-13', start: '19:00', end: '20:00', place: '', note: 'See Google Calendar.' }
   ],
 
   /* GOOGLE CALENDAR. In Google Calendar: Settings > your calendar > Access permissions >
@@ -54,13 +54,16 @@ const SITE = {
   donateUrl: 'https://www.theprojectheal.org/donate',
   referralCode: '',
 
-  /* FOUNDERS. Photos: name each file as shown in its photo line and upload it beside the other files.
+  /* TEAM. Photos: name each file as shown in its photo line and upload it beside the other files.
      Until a file is there, the card shows a placeholder. */
   founders: [
     { name: 'Rachel Huber', role: 'Co-founder', photo: 'rachel.jpg',
-      bio: ['Rachel is a senior at Rice University from Hanszen College, pursuing a BS in Biosciences with a minor in Neuroscience.', 'She has struggled with bulimia, binge eating disorder and other mental health challenges. She started opening up about them through HRT panels during O‑Week, and now hopes to help other Rice students through their own challenges.'] },
+      bio: ['Rachel is a senior (Class of 2027) at Rice University from Hanszen College, pursuing a BS in Biosciences with a minor in Neuroscience.', 'She has struggled with bulimia, binge eating disorder and other mental health challenges. She started opening up about them through Healthy Relationship Talk (HRT) panels during O‑Week, and now hopes to help other Rice students through their own challenges.'] },
     { name: 'Devika Dua', role: 'Co-founder', photo: 'devika.jpg',
-      bio: ['Devika is a senior at Rice University and co-founder of Restore.', 'Her full bio is coming soon.'] }
+      bio: ['Devika is a senior (Class of 2027) at Rice University from Lovett College and co-founder of Restore.', 'Her full bio is coming soon.'] },
+    /* When you know who it is: fill in the name, set role to 'Social media chair', add a photo and bio, and delete open: true */
+    { name: 'Social Media Chair', role: 'Coming soon', open: true, photo: '',
+      bio: ['We’ll introduce our social media chair soon.', 'Rice student interested in joining us? Email admin@ricerestore.org.'] }
   ],
 
   /* CLINICIAN AND PROFESSIONAL PARTNERS */
