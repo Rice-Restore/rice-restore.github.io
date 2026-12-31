@@ -1,0 +1,126 @@
+/* ─────────────────────────────────────────────────────────────
+   RESTORE: everything you'll update regularly lives in this file.
+   Edit the text between the quotes, save, and the site updates.
+   ───────────────────────────────────────────────────────────── */
+const SITE = {
+
+  /* YOUR LOGO. Put the file in the images folder, then logo: 'images/logo.png'.
+     Leave '' to keep the "Your logo" circle. */
+  logo: 'images/logo.svg',
+
+  /* CONNECT WITH US, at the bottom of every page */
+  contacts: [
+    { name: 'Rachel Huber', email: 'rmh18@rice.edu' },
+    { name: 'Devika Dua', email: 'dd83@rice.edu' }
+  ],
+  /* INSTAGRAM. Example: handle: '@restorerice', url: 'https://www.instagram.com/restorerice/' */
+  instagram: { handle: '', url: '' },
+
+  /* "RESTORE SO FAR" UPDATE on the landing page. Change this as things progress. */
+  update: 'We’re working with our core team of clinicians, students and partner organizations to bring Restore to life.',
+
+  /* STAT TILES. A tile appears under the update once you change its null to a number. */
+  stats: [
+    { value: null, label: 'Partner organizations', note: 'Working with us on support and care' },
+    { value: null, label: 'Clinical facilitators', note: 'Leading our support group' },
+    { value: null, label: 'Guest speakers', note: 'Nutritionists, physicians and therapists' },
+    { value: null, label: 'Sessions held', note: 'Groups and presentations' }
+  ],
+
+  /* EVENTS. Copy a line to add one. Times are Houston time, 24-hour.
+     Leave start and end as '' if the time isn't set. Past events drop off by themselves. */
+  events: [
+    { title: 'Join us: Restore', date: '2027-01-11', start: '', end: '', place: '', note: 'Time and place to be announced.' }
+  ],
+
+  /* GOOGLE CALENDAR. In Google Calendar: Settings > your calendar > Access permissions >
+     Make available to public. Then Integrate calendar > copy the Calendar ID here. */
+  googleCalendarId: '',
+
+  /* NEWSLETTER. The address your form service gives you, and the name of its email field.
+     Mailchimp: the form's action URL, field 'EMAIL'.
+     Google Forms: https://docs.google.com/forms/d/e/XXXX/formResponse, field 'entry.123456'. */
+  newsletterAction: '',
+  newsletterField: 'EMAIL',
+
+  /* DONATIONS. Swap in your own Project HEAL fundraising page if you set one up.
+     referralCode shows on the donate page when filled in. */
+  donateUrl: 'https://www.theprojectheal.org/donate',
+  referralCode: '',
+
+  /* FOUNDERS. Photos: name each file as shown in its photo line and put it in the images folder.
+     Until a file is there, the card shows a placeholder. */
+  founders: [
+    { name: 'Rachel Huber', role: 'Co-founder', photo: 'images/rachel.jpg',
+      bio: ['Rachel is a senior at Rice University from Hanszen College, pursuing a BS in Biosciences with a minor in Neuroscience.', 'She has struggled with bulimia, binge eating disorder and other mental health challenges. She started opening up about them through HRT panels during O‑Week, and now hopes to help other Rice students through their own challenges.'] },
+    { name: 'Devika Dua', role: 'Co-founder', photo: 'images/devika.jpg',
+      bio: ['Devika is a senior at Rice University and co-founder of Restore.', 'Her full bio is coming soon.'] }
+  ],
+
+  /* CLINICIAN AND PROFESSIONAL PARTNERS */
+  partners: [
+    { name: 'Jennifer Feldmann, MD', role: 'Adolescent medicine physician', photo: 'images/feldmann.jpg',
+      bio: ['Dr. Feldmann is a Houston physician in adolescent medicine and pediatrics whose areas of focus include eating disorders.', 'She earned her medical degree at Indiana University and completed her pediatrics residency and adolescent medicine fellowship at Baylor College of Medicine.'] },
+    { name: 'Rebecca Berens, MD', role: 'Family physician, Vida Family Medicine', photo: 'images/berens.jpg',
+      bio: ['Dr. Berens is a board-certified family physician and the owner of Vida Family Medicine in Houston. She uses intuitive eating and weight-inclusive care with her patients.', 'A Rice graduate, she earned her medical degree at Baylor College of Medicine and trained in family medicine at Georgetown University.'] },
+    { name: 'Stephanie Nguyen, DO', role: 'Family medicine physician', photo: 'images/nguyen.jpg',
+      bio: ['Dr. Nguyen is a family medicine physician in Houston who cares for children and adults.', 'She earned her medical degree at the Texas College of Osteopathic Medicine at UNT Health Science Center and completed her family medicine residency at Waco Family Medicine.'] }
+  ],
+
+  /* PARTNER ORGANIZATIONS. Name each logo file as shown in its logo line and put it in the images folder.
+     Until a file is there, the card shows a "Logo" spot. */
+  organizations: [
+    { name: 'Rice University', role: 'Our home campus', logo: 'images/rice.png', url: 'https://wellbeing.rice.edu/',
+      bio: ['Restore was started by Rice students, for Rice students.', 'On campus, Student Health Services and the Wellbeing and Counseling Center offer medical care and counseling, with appointments included in student fees.'] },
+    { name: 'Eating Recovery Center', role: 'Eating disorder treatment center', logo: 'images/erc.png', url: 'https://www.eatingrecoverycenter.com/recovery-centers/houston',
+      bio: ['Eating Recovery Center treats children, teens and adults with eating disorders.', 'Its Houston center on South Main Street offers structured care that adjusts as needs change.'] },
+    { name: 'Monte Nido', role: 'Eating disorder treatment center', logo: 'images/monte-nido.png', url: 'https://www.montenido.com/locations/state/texas',
+      bio: ['Monte Nido is a national eating disorder treatment provider.', 'Near Houston, it offers day treatment for adults and adolescents of all genders, and residential programs in Conroe for adult women and adolescent girls.'] },
+    { name: 'National Eating Disorders Association', role: 'National nonprofit', logo: 'images/neda.png', url: 'https://www.nationaleatingdisorders.org/',
+      bio: ['NEDA is a national nonprofit supporting people and families affected by eating disorders through education, screening and treatment resources.', 'Restore is an approved college chapter of NEDA’s Campus Warriors program.'] },
+    { name: 'Houston Eating Disorders Specialists', role: 'Local professional network', logo: 'images/heds.png', url: 'https://www.houstoneds.org/',
+      bio: ['HEDS brings together Houston-area professionals from several fields who treat eating disorders.', 'It runs a directory of local specialists, teaches professionals and the public, and hosts a yearly conference.'] }
+  ],
+
+  /* GUEST SPEAKERS. Add each one once. They move from upcoming to past by themselves after the date.
+     Example: { name: 'Name', title: 'Registered dietitian', topic: 'Navigating diet culture', date: '2027-02-10' } */
+  speakers: [],
+
+  /* HAND-PICKED MEDIA */
+  media: [
+    { title: 'Mental Note', kind: 'Podcast', from: 'Eating Recovery Center', why: 'Real stories and conversations about the work and the beauty of recovery.', url: 'https://www.eatingrecoverycenter.com/mental-note-podcast/' },
+    { title: 'What recovery actually looks like', kind: 'Article', from: 'Eating Recovery Center', why: 'For anyone wondering what progress looks like day to day.', url: 'https://www.eatingrecoverycenter.com/resources/what-eating-disorder-recovery-progress-looks-like/' },
+    { title: 'Eating disorder recovery myths', kind: 'Article', from: 'Eating Recovery Center', why: 'Beliefs that can keep people from asking for help.', url: 'https://www.eatingrecoverycenter.com/resources/eating-disorder-recovery-myths/' },
+    { title: 'Resources for students', kind: 'Guide', from: 'NEDA', why: 'A collection put together with students in mind.', url: 'https://www.nationaleatingdisorders.org/grace-holland-cozine-resource-center-students/' },
+    { title: 'How to help someone', kind: 'Guide', from: 'NEDA', why: 'For friends, roommates and family who want to support well.', url: 'https://www.nationaleatingdisorders.org/help-someone/' },
+    { title: 'Mindfulness activities', kind: 'Exercises', from: 'Monte Nido', why: 'Something to try when you need a calmer moment.', url: 'https://www.montenido.com/alumni/mindfulness-activities' }
+  ],
+
+  /* PARTNER RESOURCES. The first link in each list becomes the brown button. */
+  partnerResources: [
+    { name: 'Rice University', text: 'Free, confidential counseling and wellbeing advising for enrolled students, plus workshops and referrals. For urgent concerns, call 713-348-3311 any time.', links: [['Make an appointment', 'https://4gwpf5yqycq.typeform.com/to/tdpPvMPF?typeform-source=wellbeing.rice.edu'], ['Wellbeing and Counseling website', 'https://wellbeing.rice.edu/']] },
+    { name: 'Eating Recovery Center', text: 'Articles, podcasts, videos and online support groups.', links: [['ERC resources', 'https://www.eatingrecoverycenter.com/resources/'], ['ERC support groups', 'https://www.eatingrecoverycenter.com/support-groups/']] },
+    { name: 'Monte Nido', text: 'Recovery worksheets, reflection prompts, mindfulness activities, reading lists and more.', links: [['Monte Nido resources', 'https://www.montenido.com/alumni/resources']] },
+    { name: 'National Eating Disorders Association (NEDA)', text: 'Guides for students and loved ones, a screening tool, a treatment finder and free or low-cost support.', links: [['NEDA resource center', 'https://www.nationaleatingdisorders.org/resource-center/'], ['NEDA screening tool', 'https://www.nationaleatingdisorders.org/screening-tool/']] },
+    { name: 'Houston Eating Disorders Specialists (HEDS)', text: 'Find a Houston therapist, dietitian, psychiatrist or physician who specializes in eating disorders.', links: [['HEDS provider directory', 'https://www.houstoneds.org/treatment-providers/']] }
+  ],
+
+  /* BOOKS AND WORKBOOKS. Add url: 'https://...' to a book to link it. */
+  books: [
+    { title: '8 Keys to Recovery from an Eating Disorder', author: 'Carolyn Costin and Gwen Schubert Grabb' },
+    { title: '8 Keys to Recovery from an Eating Disorder Workbook', author: 'Carolyn Costin and Gwen Schubert Grabb' },
+    { title: 'Life Without Ed', author: 'Jenni Schaefer with Thom Rutledge' }
+  ],
+
+  /* HOME PAGE MENU: "What brings you here?" */
+  paths: [
+    { id: 'food', label: 'Food or eating feels hard', text: 'You don’t need a diagnosis, and you don’t need to be “sick enough,” to ask for help. A visit to Student Health is a good first conversation.', links: [['Start with Rice Student Health', '#care'], ['Read about eating disorders', '#education']] },
+    { id: 'body', label: 'I’m struggling with body image', text: 'Feeling at war with your body is exhausting, and it is something people can help with. A counselor is a good place to start, even if you can’t quite name what’s wrong.', links: [['See counseling options', '#find-care'], ['See upcoming talks', '#schedule']] },
+    { id: 'move', label: 'Exercise has stopped feeling like a choice', text: 'When rest brings guilt or fear, that deserves care too. A doctor who knows eating disorders can help you sort it out safely.', links: [['Find a specialist', '#find-care'], ['Know the early signs', '#education']] },
+    { id: 'recovery', label: 'I’m in recovery and want community', text: 'That’s who our group is for. Meetings are private, open to any Rice student, and you can share as much or as little as you like.', links: [['About the support group', '#support-group'], ['See the schedule', '#schedule'], ['Get news by email', '#newsletter']] },
+    { id: 'friend', label: 'I’m worried about a friend', text: 'You noticed, and that matters. You don’t have to fix it or find perfect words. We have suggestions for what to say and where to point them.', links: [['How to support a friend', '#friend'], ['Places to send them', '#find-care']] },
+    { id: 'afford', label: 'I can’t always afford enough food', text: 'Not having steady access to food can shape how eating feels, and it’s nothing to be ashamed of. The Pantry at Rice is there for students, and care can be free or low cost.', links: [['Food insecurity and eating disorders', '#food-insecurity'], ['Help paying for care', '#find-care']] },
+    { id: 'unsure', label: 'I’m not sure yet', text: 'You can just look around. If something you read sounds familiar, telling one person you trust is a real step.', links: [['Browse educational resources', '#education'], ['Meet the people behind Restore', '#about']] },
+    { id: 'now', label: 'I need help right now', text: 'Call or text 988, any hour. Rice counselors also answer all day and night at 713-348-3311. If someone is in immediate danger, call 911, or 713-348-6000 on campus.', links: [['All crisis lines', '#crisis']] }
+  ]
+};
