@@ -86,7 +86,7 @@ const SITE = {
     { name: 'Monte Nido', role: 'Eating disorder treatment center', logo: 'monte-nido.png', url: 'https://www.montenido.com/locations/state/texas',
       bio: ['Monte Nido is a national eating disorder treatment provider.', 'Near Houston, it offers day treatment for adults and adolescents of all genders, and residential programs in Conroe for adult women and adolescent girls.'] },
     { name: 'National Eating Disorders Association', role: 'National nonprofit', logo: 'neda.png', url: 'https://www.nationaleatingdisorders.org/',
-      bio: ['NEDA is a national nonprofit supporting people and families affected by eating disorders through education, screening and treatment resources.', 'Restore is an approved college chapter of NEDA’s Campus Warriors program.'] },
+      bio: ['NEDA is a national nonprofit supporting people and families affected by eating disorders through education, screening and treatment resources.'] },
     { name: 'Houston Eating Disorders Specialists', role: 'Local professional network', logo: 'heds.png', url: 'https://www.houstoneds.org/',
       bio: ['HEDS brings together Houston-area professionals from several fields who treat eating disorders.', 'It runs a directory of local specialists, teaches professionals and the public, and hosts a yearly conference.'] }
   ],
@@ -96,13 +96,21 @@ const SITE = {
   speakers: [],
 
   /* HAND-PICKED MEDIA */
+  /* Pictures: put the file in the images folder, then type its name in the photo line. '' leaves the space blank. */
   media: [
-    { title: 'Mental Note', kind: 'Podcast', from: 'Eating Recovery Center', why: 'Real stories and conversations about the work and the beauty of recovery.', url: 'https://www.eatingrecoverycenter.com/mental-note-podcast/' },
-    { title: 'What recovery actually looks like', kind: 'Article', from: 'Eating Recovery Center', why: 'For anyone wondering what progress looks like day to day.', url: 'https://www.eatingrecoverycenter.com/resources/what-eating-disorder-recovery-progress-looks-like/' },
-    { title: 'Eating disorder recovery myths', kind: 'Article', from: 'Eating Recovery Center', why: 'Beliefs that can keep people from asking for help.', url: 'https://www.eatingrecoverycenter.com/resources/eating-disorder-recovery-myths/' },
-    { title: 'Resources for students', kind: 'Guide', from: 'NEDA', why: 'A collection put together with students in mind.', url: 'https://www.nationaleatingdisorders.org/grace-holland-cozine-resource-center-students/' },
-    { title: 'How to help someone', kind: 'Guide', from: 'NEDA', why: 'For friends, roommates and family who want to support well.', url: 'https://www.nationaleatingdisorders.org/help-someone/' },
-    { title: 'Mindfulness activities', kind: 'Exercises', from: 'Monte Nido', why: 'Something to try when you need a calmer moment.', url: 'https://www.montenido.com/alumni/mindfulness-activities' }
+    { title: 'Mental Note', photo: 'media-mental-note.png', logo: '#ffffff', kind: 'Podcast', from: 'Eating Recovery Center', why: 'Real stories and conversations about the work and the beauty of recovery.', url: 'https://www.eatingrecoverycenter.com/mental-note-podcast/' },
+    { title: 'What recovery actually looks like', photo: 'media-recovery.jpg', focus: '40% 22%', kind: 'Article', from: 'Eating Recovery Center', why: 'For anyone wondering what progress looks like day to day.', url: 'https://www.eatingrecoverycenter.com/resources/what-eating-disorder-recovery-progress-looks-like/' },
+    { title: 'Eating disorder recovery myths', photo: 'media-myths.jpg', focus: '50% 18%', kind: 'Article', from: 'Eating Recovery Center', why: 'Beliefs that can keep people from asking for help.', url: 'https://www.eatingrecoverycenter.com/resources/eating-disorder-recovery-myths/' },
+    { title: 'Resources for students', photo: 'media-students.png', logo: '#487bde', kind: 'Guide', from: 'NEDA', why: 'A collection put together with students in mind.', url: 'https://www.nationaleatingdisorders.org/grace-holland-cozine-resource-center-students/' },
+    { title: 'How to help someone', photo: '', kind: 'Guide', from: 'NEDA', why: 'For friends, roommates and family who want to support well.', url: 'https://www.nationaleatingdisorders.org/how-to-help-a-loved-one/' },
+    { title: 'Mindfulness activities', photo: '', kind: 'Exercises', from: 'Monte Nido', why: 'Something to try when you need a calmer moment.', url: 'https://www.montenido.com/alumni/mindfulness-activities' }
+  ],
+
+  /* VIRTUAL SUPPORT GROUPS */
+  virtualGroups: [
+    { name: 'College student and early adult group', from: 'Eating Recovery Center', text: 'A weekly group for college students and early adults looking for eating disorder recovery support.', links: [['See the college group', 'https://eatingrecoverycenter.com/support-groups/college-student-early-adult'], ['All ERC groups', 'https://www.eatingrecoverycenter.com/support-groups/']] },
+    { name: 'Pro-recovery groups', from: 'National Alliance for Eating Disorders', text: 'Led by therapists, with a group every day of the week. There are also LGBTQ+, BIPOC and larger-bodied groups, and one for friends and family.', links: [['See Alliance groups', 'https://www.allianceforeatingdisorders.com/groups/']] },
+    { name: 'Peer support groups', from: 'ANAD', text: 'Weekly groups on Zoom, led by trained volunteers with lived experience of recovery. You sign up ahead of time.', links: [['See ANAD groups', 'https://anad.org/get-help/about-our-support-groups/']] }
   ],
 
   /* PARTNER RESOURCES. The first link in each list becomes the brown button. */
@@ -123,12 +131,12 @@ const SITE = {
 
   /* HOME PAGE MENU: "What brings you here?" */
   paths: [
-    { id: 'food', label: 'Food or eating feels hard', text: 'You don’t need a diagnosis, and you don’t need to be “sick enough,” to ask for help. A visit to Student Health is a good first conversation.', links: [['Start with Rice Student Health', '#care'], ['Read about eating disorders', '#education']] },
+    { id: 'food', label: 'Food or eating feels hard', text: 'You don’t need a diagnosis, and you don’t need to be “sick enough,” to ask for help. The Rice Counseling Center is a good place to start.', links: [['Start with Rice Counseling Center', '#care'], ['Read about eating disorders', '#education']] },
     { id: 'body', label: 'I’m struggling with body image', text: 'Feeling at war with your body is exhausting, and it is something people can help with. A counselor is a good place to start, even if you can’t quite name what’s wrong.', links: [['See counseling options', '#find-care'], ['See upcoming talks', '#schedule']] },
     { id: 'move', label: 'Exercise has stopped feeling like a choice', text: 'When rest brings guilt or fear, that deserves care too. A doctor who knows eating disorders can help you sort it out safely.', links: [['Find a specialist', '#find-care'], ['Know the early signs', '#education']] },
     { id: 'recovery', label: 'I’m in recovery and want community', text: 'That’s who our group is for. Meetings are private, open to any Rice student, and you can share as much or as little as you like.', links: [['About the support group', '#support-group'], ['See the schedule', '#schedule'], ['Get news by email', '#newsletter']] },
     { id: 'friend', label: 'I’m worried about a friend', text: 'You noticed, and that matters. You don’t have to fix it or find perfect words. We have suggestions for what to say and where to point them.', links: [['How to support a friend', '#friend'], ['Places to send them', '#find-care']] },
-    { id: 'afford', label: 'I can’t always afford enough food', text: 'Not having steady access to food can shape how eating feels, and it’s nothing to be ashamed of. The Pantry at Rice is there for students, and care can be free or low cost.', links: [['Food insecurity and eating disorders', '#food-insecurity'], ['Help paying for care', '#find-care']] },
+    { id: 'afford', label: 'I can’t always afford enough food', text: 'Not having steady access to food can shape how eating feels, and it’s nothing to be ashamed of. The Pantry at Rice is there for students, and care can be free or low cost.', links: [['Food insecurity and eating disorders', '#food-insecurity'], ['Help paying for care', '#paying']] },
     { id: 'unsure', label: 'I’m not sure yet', text: 'You can just look around. If something you read sounds familiar, telling one person you trust is a real step.', links: [['Browse educational resources', '#education'], ['Meet the people behind Restore', '#about']] },
     { id: 'now', label: 'I need help right now', text: 'Call or text 988, any hour. Rice counselors also answer all day and night at 713-348-3311. If someone is in immediate danger, call 911, or 713-348-6000 on campus.', links: [['All crisis lines', '#crisis']] }
   ]

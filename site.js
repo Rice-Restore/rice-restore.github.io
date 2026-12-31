@@ -159,8 +159,10 @@ $('future').outerHTML = SITE.speakers.filter(s => !isPast(s)).sort(order).map(ta
 $('past').outerHTML = SITE.speakers.filter(isPast).sort(order).reverse().map(talk).join('') || '<div>Speakers will be listed here after our first talks.</div>';
 
 /* Media picks, partner resources, books */
-$('picks').innerHTML = SITE.media.map(m => `<a href="${esc(m.url)}"><b>${esc(m.title)}</b><span>${esc(m.why)}</span><small>${esc(m.kind)} from ${esc(m.from)}</small></a>`).join('');
-$('presources').innerHTML = SITE.partnerResources.map(p => `<div class="res"><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div><div class="links">${p.links.map(([t, u], i) => `<a${i ? '' : ' class="btn"'} href="${esc(u)}">${esc(t)}</a>`).join('')}</div></div>`).join('');
+$('picks').innerHTML = SITE.media.map(m => `<a href="${esc(m.url)}"><span class="pic${m.logo ? ' mark' : ''}"${m.logo ? ` style="background:${esc(m.logo)}"` : ''}>${m.photo ? `<img src="${esc(m.photo)}" alt="" onerror="this.remove()"${m.focus ? ` style="object-position:${esc(m.focus)}"` : ''}>` : ''}</span><b>${esc(m.title)}</b><span>${esc(m.why)}</span><small>${esc(m.kind)} from ${esc(m.from)}</small></a>`).join('');
+const resource = p => `<div class="res"><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div><div class="links">${p.links.map(([t, u], i) => `<a${i ? '' : ' class="btn"'} href="${esc(u)}">${esc(t)}</a>`).join('')}</div></div>`;
+$('presources').innerHTML = SITE.partnerResources.map(resource).join('');
+$('vgroups').innerHTML = SITE.virtualGroups.map(g => resource({ ...g, text: `${g.from}. ${g.text}` })).join('');
 $('shelf').innerHTML = SITE.books.map(b => `<li><b>${b.url ? `<a href="${esc(b.url)}">${esc(b.title)}</a>` : esc(b.title)}</b><span>${esc(b.author)}</span></li>`).join('');
 
 /* Turn every card back to its front when someone leaves the page or comes back to the site */
