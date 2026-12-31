@@ -4,9 +4,9 @@
    ───────────────────────────────────────────────────────────── */
 const SITE = {
 
-  /* YOUR LOGO. Put the file in the images folder, then logo: 'images/logo.png'.
+  /* YOUR LOGO. Upload the file beside the others, then logo: 'logo.png'.
      Leave '' to keep the "Your logo" circle. */
-  logo: 'images/logo.svg',
+  logo: 'logo.svg',
 
   /* CONNECT WITH US, at the bottom of every page */
   contacts: [
@@ -48,37 +48,37 @@ const SITE = {
   donateUrl: 'https://www.theprojectheal.org/donate',
   referralCode: '',
 
-  /* FOUNDERS. Photos: name each file as shown in its photo line and put it in the images folder.
+  /* FOUNDERS. Photos: name each file as shown in its photo line and upload it beside the other files.
      Until a file is there, the card shows a placeholder. */
   founders: [
-    { name: 'Rachel Huber', role: 'Co-founder', photo: 'images/rachel.jpg',
+    { name: 'Rachel Huber', role: 'Co-founder', photo: 'rachel.jpg',
       bio: ['Rachel is a senior at Rice University from Hanszen College, pursuing a BS in Biosciences with a minor in Neuroscience.', 'She has struggled with bulimia, binge eating disorder and other mental health challenges. She started opening up about them through HRT panels during O‑Week, and now hopes to help other Rice students through their own challenges.'] },
-    { name: 'Devika Dua', role: 'Co-founder', photo: 'images/devika.jpg',
+    { name: 'Devika Dua', role: 'Co-founder', photo: 'devika.jpg',
       bio: ['Devika is a senior at Rice University and co-founder of Restore.', 'Her full bio is coming soon.'] }
   ],
 
   /* CLINICIAN AND PROFESSIONAL PARTNERS */
   partners: [
-    { name: 'Jennifer Feldmann, MD', role: 'Adolescent medicine physician', photo: 'images/feldmann.jpg',
+    { name: 'Jennifer Feldmann, MD', role: 'Adolescent medicine physician', photo: 'feldmann.jpg',
       bio: ['Dr. Feldmann is a Houston physician in adolescent medicine and pediatrics whose areas of focus include eating disorders.', 'She earned her medical degree at Indiana University and completed her pediatrics residency and adolescent medicine fellowship at Baylor College of Medicine.'] },
-    { name: 'Rebecca Berens, MD', role: 'Family physician, Vida Family Medicine', photo: 'images/berens.jpg',
+    { name: 'Rebecca Berens, MD', role: 'Family physician, Vida Family Medicine', photo: 'berens.jpg',
       bio: ['Dr. Berens is a board-certified family physician and the owner of Vida Family Medicine in Houston. She uses intuitive eating and weight-inclusive care with her patients.', 'A Rice graduate, she earned her medical degree at Baylor College of Medicine and trained in family medicine at Georgetown University.'] },
-    { name: 'Stephanie Nguyen, DO', role: 'Family medicine physician', photo: 'images/nguyen.jpg',
+    { name: 'Stephanie Nguyen, DO', role: 'Family medicine physician', photo: 'nguyen.jpg',
       bio: ['Dr. Nguyen is a family medicine physician in Houston who cares for children and adults.', 'She earned her medical degree at the Texas College of Osteopathic Medicine at UNT Health Science Center and completed her family medicine residency at Waco Family Medicine.'] }
   ],
 
-  /* PARTNER ORGANIZATIONS. Name each logo file as shown in its logo line and put it in the images folder.
+  /* PARTNER ORGANIZATIONS. Name each logo file as shown in its logo line and upload it beside the other files.
      Until a file is there, the card shows a "Logo" spot. */
   organizations: [
-    { name: 'Rice University', role: 'Our home campus', logo: 'images/rice.png', url: 'https://wellbeing.rice.edu/',
+    { name: 'Rice University', role: 'Our home campus', logo: 'rice.png', url: 'https://wellbeing.rice.edu/',
       bio: ['Restore was started by Rice students, for Rice students.', 'On campus, Student Health Services and the Wellbeing and Counseling Center offer medical care and counseling, with appointments included in student fees.'] },
-    { name: 'Eating Recovery Center', role: 'Eating disorder treatment center', logo: 'images/erc.png', url: 'https://www.eatingrecoverycenter.com/recovery-centers/houston',
+    { name: 'Eating Recovery Center', role: 'Eating disorder treatment center', logo: 'erc.png', url: 'https://www.eatingrecoverycenter.com/recovery-centers/houston',
       bio: ['Eating Recovery Center treats children, teens and adults with eating disorders.', 'Its Houston center on South Main Street offers structured care that adjusts as needs change.'] },
-    { name: 'Monte Nido', role: 'Eating disorder treatment center', logo: 'images/monte-nido.png', url: 'https://www.montenido.com/locations/state/texas',
+    { name: 'Monte Nido', role: 'Eating disorder treatment center', logo: 'monte-nido.png', url: 'https://www.montenido.com/locations/state/texas',
       bio: ['Monte Nido is a national eating disorder treatment provider.', 'Near Houston, it offers day treatment for adults and adolescents of all genders, and residential programs in Conroe for adult women and adolescent girls.'] },
-    { name: 'National Eating Disorders Association', role: 'National nonprofit', logo: 'images/neda.png', url: 'https://www.nationaleatingdisorders.org/',
+    { name: 'National Eating Disorders Association', role: 'National nonprofit', logo: 'neda.png', url: 'https://www.nationaleatingdisorders.org/',
       bio: ['NEDA is a national nonprofit supporting people and families affected by eating disorders through education, screening and treatment resources.', 'Restore is an approved college chapter of NEDA’s Campus Warriors program.'] },
-    { name: 'Houston Eating Disorders Specialists', role: 'Local professional network', logo: 'images/heds.png', url: 'https://www.houstoneds.org/',
+    { name: 'Houston Eating Disorders Specialists', role: 'Local professional network', logo: 'heds.png', url: 'https://www.houstoneds.org/',
       bio: ['HEDS brings together Houston-area professionals from several fields who treat eating disorders.', 'It runs a directory of local specialists, teaches professionals and the public, and hosts a yearly conference.'] }
   ],
 
