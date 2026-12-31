@@ -10,6 +10,7 @@ const SITE = {
 
   /* CONNECT WITH US, at the bottom of every page */
   contacts: [
+    { name: 'Restore', email: 'admin@ricerestore.org' },
     { name: 'Rachel Huber', email: 'rmh18@rice.edu' },
     { name: 'Devika Dua', email: 'dd83@rice.edu' }
   ],
@@ -27,15 +28,20 @@ const SITE = {
     { value: null, label: 'Sessions held', note: 'Groups and presentations' }
   ],
 
-  /* EVENTS. Copy a line to add one. Times are Houston time, 24-hour.
-     Leave start and end as '' if the time isn't set. Past events drop off by themselves. */
+  /* BACKUP EVENTS. Once googleApiKey below is filled in, events come from Google Calendar
+     and this list is used only if Google can't be reached. Times are Houston time, 24-hour.
+     Leave start and end as '' if the time isn't set. */
   events: [
     { title: 'Join us: Restore', date: '2027-01-11', start: '', end: '', place: '', note: 'Time and place to be announced.' }
   ],
 
   /* GOOGLE CALENDAR. In Google Calendar: Settings > your calendar > Access permissions >
      Make available to public. Then Integrate calendar > copy the Calendar ID here. */
-  googleCalendarId: '',
+  googleCalendarId: 'c_a455f7bac79089ff455659da348e8e41b4bfeec4047cdf96b62834f82e686b6b@group.calendar.google.com',
+
+  /* GOOGLE API KEY: lets the site read your public calendar, and nothing else.
+     In Google Cloud, restrict it to your website address and to the Google Calendar API. */
+  googleApiKey: '',
 
   /* NEWSLETTER. The address your form service gives you, and the name of its email field.
      Mailchimp: the form's action URL, field 'EMAIL'.

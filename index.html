@@ -162,7 +162,7 @@ select,input{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #48
 .ev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
 .day{background:var(--tint);border-radius:10px;text-align:center;padding:10px 4px;align-self:start;font-size:15px;line-height:1.3}.day b{display:block;font:400 34px/1.05 var(--serif)}
 .add{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.add a,.add button{padding:8px 0;font:600 16px/1.4 "Hanken Grotesk",system-ui,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline 2px var(--blue);text-underline-offset:4px;cursor:pointer}
-iframe{width:100%;height:520px;border:0;border-radius:14px;margin-top:28px}
+iframe{display:block;width:100%;height:600px;border:1.5px solid var(--line);border-radius:14px;margin-top:16px;background:#fff}#gcal h3{margin-top:44px}.hasg{grid-template-columns:minmax(0,1fr)}.hasg .cal{display:none}
 </style>
 <section class="band" id="schedule"><div class="in"><h2>Schedule</h2><p style="margin-top:12px">We’re beginning with guest talks while we set up our regular support group.</p>
 <div class="two" style="margin-top:30px"><div class="cal"><header><button id="prev" aria-label="Previous month">‹</button><h3 id="month" aria-live="polite"></h3><button id="next" aria-label="Next month">›</button></header><div class="grid" id="days"></div></div><div><div id="events"></div><div id="subscribe" style="margin-top:20px"></div></div></div><div id="gcal"></div></div></section>
