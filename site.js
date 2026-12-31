@@ -3,6 +3,12 @@ const $ = i => document.getElementById(i);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const onClaude = !!self.claude || /claude/.test(location.hostname);
 
+/* Banner, and room for the fixed top bar when jumping to a section */
+if (SITE.banner) $('banner').textContent = SITE.banner; else $('banner').remove();
+const top_ = document.querySelector('header');
+const room = () => { document.documentElement.style.scrollPaddingTop = (getComputedStyle(top_).position === 'sticky' ? top_.offsetHeight : 16) + 'px'; };
+room(); addEventListener('resize', room); document.fonts?.ready.then(room);
+
 /* Pages: #about shows a page; #friend shows the page that contains that section */
 const views = [...document.querySelectorAll('[data-view]')];
 const names = { home: 'Home', about: 'About us', program: 'Program', education: 'Educational resources', 'find-care': 'Get support', donate: 'Donate' };
@@ -14,7 +20,7 @@ function route(first) {
   shown = true;
   views.forEach(v => v.hidden = v !== view);
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + view.dataset.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = view.dataset.view === 'home' ? 'Restore at Rice' : names[view.dataset.view] + ' | Restore at Rice';
+  document.title = view.dataset.view === 'home' ? 'Restore | Eating Disorder Support at Rice University' : names[view.dataset.view] + ' | Restore at Rice';
   const group = spot?.closest('details'); if (group) group.open = true;
   if (spot && spot !== view) spot.scrollIntoView(); else if (first !== true) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }
@@ -60,7 +66,7 @@ document.querySelector('.logo').addEventListener('click', resetPath);
 
 /* Update, then a tile for each stat that has a number */
 $('update').textContent = SITE.update;
-$('core').innerHTML = [['Students', SITE.founders, '#team', 'Meet the team'], ['Clinicians and professionals', SITE.partners, '#our-partners', 'Meet our partners'], ['Partner organizations', SITE.organizations, '#organizations', 'See our partner organizations']]
+$('core').innerHTML = [['Students', SITE.founders, '#team', 'Meet the team'], ['Clinicians and professionals', SITE.partners, '#our-partners', 'Meet our clinicians'], ['Helpful organizations', SITE.organizations, '#organizations', 'See these organizations']]
   .map(([t, list, to, go]) => `<div><h3>${t}</h3><ul>${list.filter(x => !x.open).map(x => `<li>${esc(x.name)}</li>`).join('')}</ul><a href="${to}">${go}</a></div>`).join('');
 const counted = SITE.stats.filter(s => s.value != null);
 $('stats').innerHTML = counted.map(s => `<div class="tile"><b>${esc(s.value)}</b><strong>${esc(s.label)}</strong><span>${esc(s.note)}</span></div>`).join('');
@@ -128,10 +134,18 @@ if (live) syncGoogle().catch(e => {
 /* Newsletter */
 const form = $('newsform');
 if (SITE.newsletterAction) { form.action = SITE.newsletterAction; form.method = 'post'; form.target = '_blank'; $('email').name = SITE.newsletterField; }
+/* Everyone sees the notice first. Nothing is sent until they agree. */
+let agreed = false;
+const notice = on => { $('notice').hidden = !on; if (on) $('notice').focus(); };
 form.onsubmit = e => {
-  if (SITE.newsletterAction) { $('newsmsg').textContent = 'Finish signing up in the tab that just opened.'; return; }
+  if (!agreed) { e.preventDefault(); $('newsmsg').textContent = ''; notice(true); return; }
+  agreed = false; notice(false);
+  if (onClaude) { e.preventDefault(); $('newsmsg').textContent = 'This is a preview, so your email was not sent. Sign-up works on ricerestore.org.'; return; }
+  if (SITE.newsletterAction) { $('newsmsg').textContent = 'Almost done. Check the tab that just opened, then look for an email asking you to confirm.'; return; }
   e.preventDefault(); $('newsmsg').textContent = 'Sign-up isn’t open yet, so your email was not saved. Please check back soon.';
 };
+$('agree').onclick = () => { agreed = true; form.requestSubmit(); agreed = false; };
+$('cancel').onclick = () => { notice(false); $('email').focus(); };
 
 /* Logo */
 if (SITE.logo) $('logo').innerHTML = `<img src="${esc(SITE.logo)}" alt="">`;
@@ -158,12 +172,22 @@ const isPast = s => s.date && s.date < today, order = (a, b) => (a.date || '9').
 $('future').outerHTML = SITE.speakers.filter(s => !isPast(s)).sort(order).map(talk).join('') || '<div>Our first speakers will be announced soon.</div>';
 $('past').outerHTML = SITE.speakers.filter(isPast).sort(order).reverse().map(talk).join('') || '<div>Speakers will be listed here after our first talks.</div>';
 
+/* What do I say? */
+const reply = i => {
+  const t = SITE.friendTalk[i];
+  [...$('moments').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  $('reply').innerHTML = `<h4>You could say</h4><p class="q">“${esc(t.say)}”</p><h4>Try to avoid</h4><p>${esc(t.avoid)}</p><h4>Why it helps</h4><p>${esc(t.why)}</p>`;
+};
+$('moments').innerHTML = SITE.friendTalk.map(t => `<button type="button">${esc(t.moment)}</button>`).join('');
+$('moments').onclick = e => { const i = [...$('moments').children].indexOf(e.target.closest('button')); if (i >= 0) reply(i); };
+reply(0);
+
 /* Media picks, partner resources, books */
 $('picks').innerHTML = SITE.media.map(m => `<a href="${esc(m.url)}"><span class="pic${m.logo ? ' mark' : ''}"${m.logo ? ` style="background:${esc(m.logo)}"` : ''}>${m.photo ? `<img src="${esc(m.photo)}" alt="" onerror="this.remove()"${m.focus ? ` style="object-position:${esc(m.focus)}"` : ''}>` : ''}</span><b>${esc(m.title)}</b><span>${esc(m.why)}</span><small>${esc(m.kind)} from ${esc(m.from)}</small></a>`).join('');
 const resource = p => `<div class="res"><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div><div class="links">${p.links.map(([t, u], i) => `<a${i ? '' : ' class="btn"'} href="${esc(u)}">${esc(t)}</a>`).join('')}</div></div>`;
 $('presources').innerHTML = SITE.partnerResources.map(resource).join('');
 $('vgroups').innerHTML = SITE.virtualGroups.map(g => resource({ ...g, text: `${g.from}. ${g.text}` })).join('');
-$('shelf').innerHTML = SITE.books.map(b => `<li><b>${b.url ? `<a href="${esc(b.url)}">${esc(b.title)}</a>` : esc(b.title)}</b><span>${esc(b.author)}</span></li>`).join('');
+$('shelf').innerHTML = SITE.books.map(b => `<li><b>${b.url ? `<a href="${esc(b.url)}">${esc(b.title)}</a>` : esc(b.title)}</b><span>${esc(b.author)}</span>${b.why ? `<p>${esc(b.why)}</p>` : ''}</li>`).join('');
 
 /* Turn every card back to its front when someone leaves the page or comes back to the site */
 const resetCards = () => document.querySelectorAll('.flip[aria-pressed=true]').forEach(b => {
@@ -178,6 +202,7 @@ const ig = SITE.instagram;
 $('ways').innerHTML = SITE.contacts.map(c => `<li><span>${esc(c.name)}</span><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`).join('') +
   `<li><span>Instagram</span>${ig.url ? `<a href="${esc(ig.url)}">${esc(ig.handle || 'Follow us')}</a>` : '<span>Handle coming soon</span>'}</li>`;
 $('give').href = SITE.donateUrl;
+$('giveours').href = SITE.fundraiserUrl;
 if (SITE.referralCode) { $('ref').hidden = false; $('ref').textContent = 'Referral code: ' + SITE.referralCode; }
 
 route(true);
